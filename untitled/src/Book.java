@@ -1,7 +1,6 @@
 public class Book {
     private String title;
     private String author;
-    private int price;
     private boolean available;
     private int pages;
     private static int numbofbooks =0;
@@ -10,10 +9,9 @@ public class Book {
     public Book() {
         numbofbooks++;
     }
-    public Book(String title,String author,int price,boolean available, int pages) {
+    public Book(String title,String author,boolean available, int pages) {
         this.title=title;
         this.author=author;
-        this.price=price;
         this.available=available;
         this.pages=pages;
         numbofbooks++;
@@ -26,14 +24,17 @@ public class Book {
     public String getAuthor() {return author;}
     public void setAuthor(String author) {this.author = author;}
 
-    public int getPrice() {return price;}
-    public void setPrice(int price) {this.price = price;}
-
     public boolean isAvailable() {return available;}
     public void setAvailable(boolean available) {this.available = available;}
 
     public int getPages() {return pages;}
-    public void setPages(int pages) {this.pages = pages;}
+    public void setPages(int pages) {
+        if (pages > 0) {                  // валидация
+            this.pages = pages;
+        } else {
+            System.out.println("Are you dumb? Pages cant be negative");
+        }
+    }
 
     //methods
     public int daystoread(int pagesday) {

@@ -16,8 +16,13 @@ public class Librarian {
     public void setNameoflibrarian(String nameoflibrarian) {this.nameoflibrarian = nameoflibrarian;}
 
     public int getExperienceyears() {return  experienceyears;}
-
-    public void setExperienceyears(int experienceyears) {this.experienceyears = experienceyears;}
+    public void setExperienceyears(int experienceyears) {
+        if (experienceyears > 0) {                  // валидация
+            this.experienceyears = experienceyears;
+        } else {
+            System.out.println("Experience cant be negative");
+        }
+    }
 
     public int getSalary() {return salary;}
     public void setSalary(int salary) {this.salary = salary;}
@@ -32,5 +37,5 @@ public class Librarian {
         salary=salary+salary*percent/100;
         System.out.println("Librarian "+ nameoflibrarian + "'s salary="+salary);
     }
-    public int getNumboflibrarian() {return numboflibrarian;}
+    public static int getNumboflibrarian() {return numboflibrarian;}
 }
